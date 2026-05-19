@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #fffdf9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+::selection {
+  background: #d3b79f;
+  color: #6b4f3f;
+}
+
+@layer components {
+  .section {
+    @apply py-24 md:py-32;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-semibold text-cocoa/70 transition duration-300 hover:text-cocoa;
+  }
+
+  .nav-link::after {
+    @apply absolute -bottom-2 left-0 h-px w-0 bg-aurea transition-all duration-300 content-[''];
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  .service-card {
+    @apply min-h-[330px] rounded-[1.6rem] border border-cocoa/10 bg-linen/70 p-8 shadow-[0_12px_45px_rgba(107,79,63,.07)] transition duration-500 hover:-translate-y-2 hover:bg-ivory hover:shadow-soft;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
